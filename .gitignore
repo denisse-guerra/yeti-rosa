@@ -1,0 +1,18 @@
+# gitignore
+node_modules
+dist
+*.local
+.DS_Store
+
+# Root-level duplicates (canonical assets live in public/)
+/Recording 2026-05-29 135445.mp4
+/Recording 2026-05-29 145823.mp4
+/Recording 2026-05-29 152955.mp4
+/1399192.jpg
+/Lower-Emerald-Pools.jpg
+/wp2213452.jpg
+/R.png
+/party_hats_for_everypony_by_andoanimalia_dfhyng4-pre.png
+/pinkie-pie-celebration-vector-0l21frmrg3khpob4.png
+/Pinkie-Pie-Party-PNG-Clipart.png
+/thumb-800-149830.png
