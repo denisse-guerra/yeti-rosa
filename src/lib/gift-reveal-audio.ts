@@ -1,6 +1,8 @@
 import { ensureAudio } from "@/lib/type-blip";
 
-const REVEAL_CLIP_SRC = "/Recording 2026-05-29 145823.mp4";
+import { assetUrl } from "@/lib/assets";
+
+const REVEAL_CLIP_SRC = assetUrl("Recording 2026-05-29 145823.mp4");
 const DRUMROLL_DURATION_S = 2.2;
 
 let revealAudio: HTMLAudioElement | null = null;

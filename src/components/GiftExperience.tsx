@@ -4,6 +4,7 @@ import { FloatingGift } from "@/components/FloatingGift";
 import { GiftCardsReveal } from "@/components/GiftCardsReveal";
 import { ensureAudio, playTypeBlip } from "@/lib/type-blip";
 import { playDrumroll, playRevealClip } from "@/lib/gift-reveal-audio";
+import { assetUrl } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 
 const MESSAGES = [
@@ -214,7 +215,7 @@ export function GiftExperience() {
         loop
         preload="auto"
       >
-        <source src="/Recording 2026-05-29 135445.mp4" type="video/mp4" />
+        <source src={assetUrl("Recording 2026-05-29 135445.mp4")} type="video/mp4" />
       </video>
 
       <div

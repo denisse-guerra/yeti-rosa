@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { assetUrl } from "@/lib/assets";
 
 interface BouncingSprite {
   src: string;
@@ -13,7 +14,7 @@ interface BouncingSprite {
 
 const SPRITES: BouncingSprite[] = [
   {
-    src: "/party_hats_for_everypony_by_andoanimalia_dfhyng4-pre.png",
+    src: assetUrl("party_hats_for_everypony_by_andoanimalia_dfhyng4-pre.png"),
     alt: "Pinkie Pie con sombreros de fiesta",
     size: 320,
     path: {
@@ -26,7 +27,7 @@ const SPRITES: BouncingSprite[] = [
     rotate: [-8, 6, -4, 8, -8],
   },
   {
-    src: "/pinkie-pie-celebration-vector-0l21frmrg3khpob4.png",
+    src: assetUrl("pinkie-pie-celebration-vector-0l21frmrg3khpob4.png"),
     alt: "Pinkie Pie celebrando",
     size: 280,
     path: {
@@ -39,7 +40,7 @@ const SPRITES: BouncingSprite[] = [
     rotate: [6, -10, 5, -6, 6],
   },
   {
-    src: "/Pinkie-Pie-Party-PNG-Clipart.png",
+    src: assetUrl("Pinkie-Pie-Party-PNG-Clipart.png"),
     alt: "Pinkie Pie fiesta",
     size: 260,
     path: {
@@ -52,7 +53,7 @@ const SPRITES: BouncingSprite[] = [
     rotate: [-5, 8, -7, 4, -5],
   },
   {
-    src: "/R.png",
+    src: assetUrl("R.png"),
     alt: "Pinkie Pie cañón de confeti",
     size: 400,
     path: {

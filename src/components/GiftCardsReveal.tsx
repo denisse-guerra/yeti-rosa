@@ -1,27 +1,28 @@
 import { motion } from "framer-motion";
 import { BouncingCelebration } from "@/components/BouncingCelebration";
 import { StackedCardsInteraction } from "@/components/ui/stacked-cards-interaction";
+import { assetUrl } from "@/lib/assets";
 
 const CARD_LEGEND = "Pengui Viaje a Zion National Park, Utah";
 
 const GIFT_CARDS = [
   {
-    video: "/Recording 2026-05-29 152955.mp4",
+    video: assetUrl("Recording 2026-05-29 152955.mp4"),
     title: CARD_LEGEND,
     description: "",
   },
   {
-    image: "/wp2213452.jpg",
+    image: assetUrl("wp2213452.jpg"),
     title: CARD_LEGEND,
     description: "",
   },
   {
-    image: "/Lower-Emerald-Pools.jpg",
+    image: assetUrl("Lower-Emerald-Pools.jpg"),
     title: CARD_LEGEND,
     description: "",
   },
   {
-    image: "/1399192.jpg",
+    image: assetUrl("1399192.jpg"),
     title: CARD_LEGEND,
     description: "",
   },
