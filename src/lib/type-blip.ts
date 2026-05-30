@@ -20,6 +20,24 @@ export async function ensureAudio() {
   return ctx;
 }
 
+/** Prime the audio graph so the first typewriter blip has no startup lag. */
+export async function warmAudio() {
+  try {
+    const ctx = await ensureAudio();
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    gain.connect(ctx.destination);
+
+    const osc = ctx.createOscillator();
+    osc.frequency.value = 440;
+    osc.connect(gain);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.01);
+  } catch {
+    /* audio unavailable */
+  }
+}
+
 export function playTypeBlip(char: string) {
   try {
     const ctx = getAudioContext();

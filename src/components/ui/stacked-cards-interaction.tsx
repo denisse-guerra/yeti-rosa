@@ -77,6 +77,8 @@ const Card = ({
               src={image}
               alt={CARD_LEGEND}
               className="object-cover w-full h-full"
+              loading="eager"
+              decoding="async"
             />
           )}
         </div>

@@ -48,6 +48,8 @@ export function FloatingGift({ onOpen, arrived }: FloatingGiftProps) {
           alt="Regalo de Pinkie Pie"
           className="w-[min(320px,70vw)] h-auto drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)] select-none"
           draggable={false}
+          loading="eager"
+          decoding="async"
         />
       </motion.button>
     </div>

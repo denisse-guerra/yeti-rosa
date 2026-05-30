@@ -117,8 +117,10 @@ export function BouncingCelebration() {
             src={sprite.src}
             alt={sprite.alt}
             draggable={false}
-            className="select-none drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
-            style={{ width: sprite.size, height: "auto" }}
+          className="select-none drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
+          style={{ width: sprite.size, height: "auto" }}
+          loading="eager"
+          decoding="async"
             animate={{ y: [0, -22, 0, -14, 0] }}
             transition={{
               duration: sprite.bounceDuration,

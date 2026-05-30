@@ -2,9 +2,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DialogBox } from "@/components/DialogBox";
 import { FloatingGift } from "@/components/FloatingGift";
 import { GiftCardsReveal } from "@/components/GiftCardsReveal";
-import { ensureAudio, playTypeBlip } from "@/lib/type-blip";
-import { playDrumroll, playRevealClip } from "@/lib/gift-reveal-audio";
+import { ensureAudio, playTypeBlip, warmAudio } from "@/lib/type-blip";
+import { playDrumroll, playRevealClip, preloadRevealClip } from "@/lib/gift-reveal-audio";
 import { assetUrl } from "@/lib/assets";
+import {
+  ensureCardsReady,
+  preloadCardsAssets,
+  preloadGiftAssets,
+  preloadRevealAudio,
+  scheduleIdlePreload,
+  startBackgroundPreloads,
+} from "@/lib/preload-assets";
 import { cn } from "@/lib/utils";
 
 const MESSAGES = [
@@ -116,6 +124,9 @@ export function GiftExperience() {
   );
 
   const revealGift = useCallback(() => {
+    void preloadGiftAssets();
+    void preloadCardsAssets();
+    preloadRevealAudio();
     setPhase("gift");
     setCanContinue(false);
     setTimeout(() => setGiftArrived(true), 50);
@@ -125,6 +136,11 @@ export function GiftExperience() {
     if (phase !== "intro" || isTyping) return;
 
     void ensureAudio();
+    void warmAudio();
+    scheduleIdlePreload(() => {
+      void preloadCardsAssets();
+      preloadRevealAudio();
+    });
     tryUnmuteVideo();
 
     if (awaitingStart) {
@@ -162,11 +178,23 @@ export function GiftExperience() {
     if (isOpeningGift) return;
 
     setIsOpeningGift(true);
-    await ensureAudio();
-    await playDrumroll();
+    void preloadCardsAssets();
+    preloadRevealClip();
+
+    await Promise.all([
+      ensureAudio(),
+      warmAudio(),
+      playDrumroll(),
+      ensureCardsReady(2200),
+    ]);
+
     setPhase("cards");
     void playRevealClip();
   }, [isOpeningGift]);
+
+  useEffect(() => {
+    startBackgroundPreloads();
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {

@@ -11,8 +11,13 @@ function getRevealAudio() {
   if (!revealAudio) {
     revealAudio = new Audio(REVEAL_CLIP_SRC);
     revealAudio.preload = "auto";
+    revealAudio.load();
   }
   return revealAudio;
+}
+
+export function preloadRevealClip() {
+  getRevealAudio();
 }
 
 function playSnareHit(
